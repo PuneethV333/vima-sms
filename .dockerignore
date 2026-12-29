@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+**/node_modules
+server/dist
+android/.gradle
+android/build
+android/app/build
+android/local.properties
+*.png
+*.log
+.env
+.env.*
+!.env.example
