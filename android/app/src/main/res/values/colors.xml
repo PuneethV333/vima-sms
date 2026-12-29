@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#0D0A18</color>
+    <color name="surface">#17122A</color>
+    <color name="accent">#8B5CF6</color>
+    <color name="text">#F4F2FB</color>
+    <color name="muted">#A9A3C2</color>
+    <color name="gradient_start">#4F46E5</color>
+    <color name="gradient_end">#A855F7</color>
+</resources>
