@@ -23,7 +23,8 @@ class SecurePrefs(context: Context) {
     private val plain = app.getSharedPreferences("vima_prefs", Context.MODE_PRIVATE)
 
     var serverUrl: String
-        get() = plain.getString(KEY_SERVER_URL, "") ?: ""
+        get() = plain.getString(KEY_SERVER_URL, null)?.takeIf { it.isNotBlank() }
+            ?: DEFAULT_SERVER_URL
         set(value) = plain.edit().putString(KEY_SERVER_URL, value.trim().trimEnd('/')).apply()
 
     var deviceKey: String?
@@ -130,6 +131,7 @@ class SecurePrefs(context: Context) {
     }
 
     companion object {
+        const val DEFAULT_SERVER_URL = "https://vima-sms.onrender.com"
         private const val ALIAS = "vima_device_key_master"
         private const val TRANSFORMATION = "AES/GCM/NoPadding"
         private const val KEY_SERVER_URL = "server_url"
